@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Surprise ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Kanit,sans-serif;
+    min-height:100vh;
+    color:white;
+    background:
+      radial-gradient(circle at 20% 20%,#ff4f9a55,transparent 30%),
+      radial-gradient(circle at 80% 20%,#7c3aed55,transparent 30%),
+      radial-gradient(circle at 50% 100%,#06b6d455,transparent 35%),
+      linear-gradient(135deg,#080014,#17052c,#05000f);
+}
+
+button,input,textarea{font-family:inherit}
+
+button{cursor:pointer}
+
+.hidden{display:none!important}
+
+/* ---------- หน้าแรก ---------- */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.hero-box{max-width:800px}
+
+.badge{
+    display:inline-block;
+    padding:8px 20px;
+    border:1px solid #ffffff20;
+    background:#ffffff0b;
+    border-radius:50px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(48px,9vw,90px);
+    line-height:1.05;
+    background:linear-gradient(90deg,#fff,#ff7eb3,#c4b5fd,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:gradient 5s linear infinite;
+}
+
+@keyframes gradient{
+    to{background-position:300%}
+}
+
+.hero p{
+    color:#c8bfd4;
+    font-size:18px;
+    line-height:1.8;
+    margin:25px auto;
+}
+
+.primary{
+    border:0;
+    color:white;
+    padding:15px 30px;
+    border-radius:50px;
+    font-size:17px;
+    font-weight:600;
+    background:linear-gradient(135deg,#ff4f91,#7c3aed);
+    box-shadow:0 15px 50px #ff4f9144;
+}
+
+/* ---------- Login ---------- */
+
+#loginPage{
+    min-height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.login{
+    width:420px;
+    max-width:100%;
+    padding:35px;
+    border-radius:28px;
+    background:#ffffff0c;
+    border:1px solid #ffffff18;
+    backdrop-filter:blur(25px);
+}
+
+.login h2{
+    text-align:center;
+    font-size:32px;
+}
+
+.login-desc{
+    text-align:center;
+    color:#aaa1b6;
+    margin:5px 0 25px;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    flex:1;
+    border:0;
+    padding:11px;
+    color:white;
+    border-radius:12px;
+    background:#ffffff0a;
+}
+
+.tabs .active{
+    background:linear-gradient(135deg,#ff4f91,#7c3aed);
+}
+
+label{
+    display:block;
+    color:#c8bfd2;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.field{margin-bottom:15px}
+
+input,textarea{
+    width:100%;
+    padding:13px 15px;
+    border-radius:12px;
+    border:1px solid #ffffff18;
+    background:#ffffff08;
+    color:white;
+    outline:none;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.submit{
+    width:100%;
+    border:0;
+    padding:14px;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,#ff4f91,#7c3aed);
+    font-weight:600;
+}
+
+.error{
+    color:#fb7185;
+    text-align:center;
+    margin-top:10px;
+}
+
+.demo{
+    text-align:center;
+    color:#8f879a;
+    font-size:12px;
+    margin-top:18px;
+    line-height:1.8;
+}
+
+/* ---------- App ---------- */
+
+#app{display:none}
+
+.nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 5%;
+    background:#080014bb;
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid #ffffff10;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:600;
+}
+
+.logo span{color:#ff78ae}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav button{
+    border:1px solid #ffffff18;
+    color:white;
+    background:#ffffff09;
+    padding:9px 14px;
+    border-radius:10px;
+}
+
+.logout{background:#ef4444!important;border:0!important}
+
+.container{
+    width:min(1100px,92%);
+    margin:auto;
+}
+
+.heading{
+    text-align:center;
+    padding:60px 0 35px;
+}
+
+.heading h2{
+    font-size:clamp(35px,7vw,65px);
+}
+
+.heading p{color:#aaa1b5}
+
+/* ---------- Admin ---------- */
+
+.admin{
+    margin-bottom:30px;
+    padding:25px;
+    border-radius:23px;
+    background:#ffffff08;
+    border:1px solid #ffffff12;
+}
+
+.admin h3{margin-bottom:20px}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.full{grid-column:1/-1}
+
+.admin-buttons{
+    margin-top:12px;
+    display:flex;
+    gap:8px;
+}
+
+.save{
+    border:0;
+    padding:11px 20px;
+    color:white;
+    border-radius:11px;
+    background:#22c55e;
+}
+
+.cancel{
+    border:1px solid #ffffff15;
+    padding:11px 20px;
+    color:white;
+    border-radius:11px;
+    background:#ffffff08;
+}
+
+/* ---------- Search ---------- */
+
+.search{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.search button{
+    padding:0 18px;
+    border:0;
+    border-radius:12px;
+    background:#ffffff10;
+    color:white;
+}
+
+/* ---------- Cards ---------- */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+    padding-bottom:70px;
+}
+
+.card{
+    padding:25px;
+    border-radius:25px;
+    background:linear-gradient(145deg,#ffffff12,#ffffff04);
+    border:1px solid #ffffff12;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 25px 60px #0008;
+}
+
+.emoji{
+    font-size:65px;
+    text-align:center;
+    margin-bottom:12px;
+}
+
+.card h3{
+    text-align:center;
+    font-size:22px;
+}
+
+.card p{
+    color:#aaa1b7;
+    text-align:center;
+    margin:8px 0 15px;
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:12px;
+}
+
+.card-buttons{
+    display:flex;
+    gap:7px;
+}
+
+.open{
+    flex:1;
+    border:0;
+    border-radius:11px;
+    padding:12px;
+    color:#6d28d9;
+    background:white;
+    font-weight:600;
+}
+
+.edit,.delete{
+    border:0;
+    border-radius:11px;
+    padding:12px;
+    color:white;
+}
+
+.edit{background:#6366f1}
+.delete{background:#ef4444}
+
+/* ---------- Modal ---------- */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:#000d;
+}
+
+.modal{
+    width:680px;
+    max-width:100%;
+    max-height:90vh;
+    overflow:auto;
+    padding:35px;
+    text-align:center;
+    border-radius:28px;
+    color:#4c1d95;
+    background:linear-gradient(135deg,#fff,#ffe7f1,#ede9fe);
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.modal-emoji{
+    font-size:90px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    50%{transform:translateY(-12px)}
+}
+
+.modal h2{
+    font-size:32px;
+    margin:5px 0 15px;
+}
+
+.message{
+    white-space:pre-wrap;
+    line-height:1.9;
+    font-size:19px;
+}
+
+.modal img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:18px;
+    margin:10px 0;
+}
+
+.modal audio{
+    width:100%;
+    margin-top:15px;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.close,.like{
+    border:0;
+    padding:12px 22px;
+    border-radius:12px;
+    color:white;
+}
+
+.close{background:#7c3aed}
+.like{background:#ec4899}
+
+/* ---------- Toast ---------- */
+
+.toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:300;
+    padding:14px 20px;
+    border-radius:13px;
+    background:#18181b;
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:650px){
+    .grid{grid-template-columns:1fr}
+    .full{grid-column:auto}
+    .nav{padding:0 15px}
+    .nav-right span{display:none}
+    .modal{padding:25px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="hero">
+
+<div class="hero-box">
+
+<div class="badge">✨ SPECIAL SURPRISE ✨</div>
+
+<h1>
+ความทรงจำ<br>
+ที่อยากให้คุณเปิด
+</h1>
+
+<p>
+มีบางข้อความที่อยากเก็บไว้ให้คุณโดยเฉพาะ<br>
+พร้อมแล้วหรือยังที่จะเปิดมันออกมา? 💖
+</p>
+
+<button class="primary" onclick="showLogin()">
+🎁 เปิดเซอร์ไพรซ์
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginPage">
+
+<div class="login">
+
+<h2>🔐 Welcome</h2>
+
+<p class="login-desc">
+เข้าสู่ระบบเพื่อดูเซอร์ไพรซ์
+</p>
+
+<div class="tabs">
+
+<button id="loginTab"
+class="active"
+onclick="tab('login')">
+เข้าสู่ระบบ
+</button>
+
+<button id="registerTab"
+onclick="tab('register')">
+สมัครสมาชิก
+</button>
+
+</div>
+
+
+<div id="loginForm">
+
+<div class="field">
+<label>Username</label>
+<input id="username" placeholder="Username">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+</div>
+
+<button class="submit" onclick="login()">
+🔓 เข้าสู่ระบบ
+</button>
+
+</div>
+
+
+<div id="registerForm" class="hidden">
+
+<div class="field">
+<label>Username</label>
+<input id="newUsername" placeholder="Username">
+</div>
+
+<div class="field">
+<label>ชื่อ</label>
+<input id="newName" placeholder="ชื่อของคุณ">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="newPassword" type="password" placeholder="Password">
+</div>
+
+<button class="submit" onclick="register()">
+✨ สมัครสมาชิก
+</button>
+
+</div>
+
+<div id="error" class="error"></div>
+
+<div class="demo">
+Admin: <b>admin / admin123</b><br>
+User: <b>user / user123</b>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= APP ================= -->
+
+<section id="app">
+
+<nav class="nav">
+
+<div class="logo">
+🎁 <span>Surprise</span>
+</div>
+
+<div class="nav-right">
+
+<span id="welcome"></span>
+
+<button class="logout" onclick="logout()">
+ออก
+</button>
+
+</div>
+
+</nav>
+
+
+<div class="container">
+
+<div class="heading">
+
+<h2>✨ Surprise For You</h2>
+
+<p>
+ทุกกล่องมีเรื่องราวของมันเอง 💌
+</p>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div id="adminPanel" class="admin hidden">
+
+<h3 id="adminTitle">
+👑 สร้างเซอร์ไพรซ์
+</h3>
+
+<div class="grid">
+
+<div class="field">
+<label>ชื่อเซอร์ไพรซ์</label>
+<input id="title" placeholder="เช่น ข้อความถึงเธอ">
+</div>
+
+<div class="field">
+<label>Emoji</label>
+<input id="emoji" value="🎁">
+</div>
+
+<div class="field full">
+<label>ข้อความ</label>
+<textarea id="message"
+placeholder="เขียนข้อความเซอร์ไพรซ์..."></textarea>
+</div>
+
+<div class="field">
+<label>รูปภาพ URL</label>
+<input id="image" placeholder="https://...">
+</div>
+
+<div class="field">
+<label>เพลง MP3 URL</label>
+<input id="music" placeholder="https://...mp3">
+</div>
+
+<div class="field">
+<label>วันเวลาที่เปิดได้</label>
+<input id="unlock" type="datetime-local">
+</div>
+
+<div class="field">
+<label>PIN</label>
+<input id="pin" placeholder="เว้นว่างถ้าไม่ใช้">
+</div>
+
+</div>
+
+<div class="admin-buttons">
+
+<button class="save" onclick="saveSurprise()">
+💾 บันทึก
+</button>
+
+<button
+id="cancelBtn"
+class="cancel hidden"
+onclick="clearForm()">
+ยกเลิก
+</button>
+
+</div>
+
+</div>
+
+
+<div class="search">
+
+<input
+id="search"
+placeholder="🔎 ค้นหาเซอร์ไพรซ์..."
+oninput="render()">
+
+<button onclick="clearSearch()">
+ล้าง
+</button>
+
+</div>
+
+
+<div id="cards" class="cards"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MESSAGE MODAL ================= -->
+
+<div id="messageModal"
+class="overlay hidden">
+
+<div class="modal">
+
+<div id="modalEmoji" class="modal-emoji">
+🎁
+</div>
+
+<img id="modalImage" class="hidden">
+
+<h2 id="modalTitle"></h2>
+
+<div id="modalMessage" class="message"></div>
+
+<audio id="modalMusic" controls class="hidden"></audio>
+
+<div class="modal-buttons">
+
+<button class="close" onclick="closeMessage()">
+ปิด
+</button>
+
+<button class="like" onclick="like()">
+❤️ ถูกใจ
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= PIN MODAL ================= -->
+
+<div id="pinModal" class="overlay hidden">
+
+<div class="modal">
+
+<div class="modal-emoji">🔐</div>
+
+<h2>เซอร์ไพรซ์ลับ</h2>
+
+<p>ใส่ PIN เพื่อเปิดข้อความ</p>
+
+<br>
+
+<input
+id="pinInput"
+type="password"
+placeholder="PIN"
+style="color:white;background:#ffffff15">
+
+<p id="pinError" style="color:#ef4444"></p>
+
+<div class="modal-buttons">
+
+<button class="close" onclick="closePin()">
+ยกเลิก
+</button>
+
+<button class="like" onclick="checkPin()">
+🔓 เปิด
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="toast" class="toast hidden"></div>
+
+
+<script>
+
+/* =====================================================
+   DATABASE
+===================================================== */
+
+let users =
+JSON.parse(localStorage.getItem("surprise_users")) || [
+
+{
+username:"admin",
+name:"Administrator",
+password:"admin123",
+role:"admin"
+},
+
+{
+username:"user",
+name:"ผู้ใช้งาน",
+password:"user123",
+role:"user"
+}
+
+];
+
+
+let surprises =
+JSON.parse(localStorage.getItem("surprise_data")) || [
+
+{
+id:1,
+title:"ข้อความที่อยากบอก 💖",
+emoji:"💖",
+message:
+`ถึงคุณ
+
+ขอบคุณที่เข้ามาอ่านข้อความนี้
+
+ไม่ว่าจะเกิดอะไรขึ้น
+ขอให้คุณยิ้มได้ในทุก ๆ วันนะ ❤️`,
+image:"",
+music:"",
+unlock:"",
+pin:"",
+likes:0,
+opens:0
+},
+
+{
+id:2,
+title:"เปิดเมื่อคิดถึงกัน 🌈",
+emoji:"🌈",
+message:
+`ถ้าวันไหนรู้สึกเหนื่อย
+
+พักก่อนก็ได้นะ
+
+คุณไม่จำเป็นต้องเก่งตลอดเวลา
+และคุณทำดีที่สุดแล้ว ✨`,
+image:"",
+music:"",
+unlock:"",
+pin:"",
+likes:0,
+opens:0
+},
+
+{
+id:3,
+title:"กล่องลับ 🎁",
+emoji:"🎁",
+message:
+`เซอร์ไพรซ์!
+
+คุณเปิดเจอแล้ว 🎉
+
+ขอให้วันนี้เป็นวันที่ดี
+และเต็มไปด้วยรอยยิ้ม 💕`,
+image:"",
+music:"",
+unlock:"",
+pin:"",
+likes:0,
+opens:0
+}
+
+];
+
+
+let currentUser=null;
+let pending=null;
+let currentMessage=null;
+let editing=null;
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function saveDB(){
+
+localStorage.setItem(
+"surprise_users",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"surprise_data",
+JSON.stringify(surprises)
+);
+
+}
+
+
+/* =====================================================
+   LOGIN PAGE
+===================================================== */
+
+function showLogin(){
+
+document.getElementById("home").style.display="none";
+
+document.getElementById("loginPage").style.display="flex";
+
+}
+
+
+function tab(type){
+
+document
+.getElementById("loginTab")
+.classList
+.toggle("active",type==="login");
+
+document
+.getElementById("registerTab")
+.classList
+.toggle("active",type==="register");
+
+document
+.getElementById("loginForm")
+.classList
+.toggle("hidden",type!=="login");
+
+document
+.getElementById("registerForm")
+.classList
+.toggle("hidden",type!=="register");
+
+document.getElementById("error").textContent="";
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function login(){
+
+const username=
+document.getElementById("username").value.trim();
+
+const password=
+document.getElementById("password").value;
+
+const user=
+users.find(
+u=>u.username===username &&
+u.password===password
+);
+
+if(!user){
+
+document.getElementById("error").textContent=
+"❌ Username หรือ Password ไม่ถูกต้อง";
+
+return;
+
+}
+
+currentUser=user;
+
+openApp();
+
+}
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+function register(){
+
+const username=
+document.getElementById("newUsername").value.trim();
+
+const name=
+document.getElementById("newName").value.trim();
+
+const password=
+document.getElementById("newPassword").value;
+
+if(username.length<3){
+
+showError("❌ Username ต้องมีอย่างน้อย 3 ตัว");
+
+return;
+
+}
+
+if(password.length<6){
+
+showError("❌ Password ต้องมีอย่างน้อย 6 ตัว");
+
+return;
+
+}
+
+if(users.some(u=>u.username===username)){
+
+showError("❌ Username นี้มีอยู่แล้ว");
+
+return;
+
+}
+
+const user={
+username,
+name:name||username,
+password,
+role:"user"
+};
+
+users.push(user);
+
+saveDB();
+
+currentUser=user;
+
+openApp();
+
+}
+
+
+function showError(text){
+
+document.getElementById("error").textContent=text;
+
+}
+
+
+/* =====================================================
+   OPEN APP
+===================================================== */
+
+function openApp(){
+
+document.getElementById("home").style.display="none";
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("app").style.display="block";
+
+document.getElementById("welcome").textContent=
+currentUser.name+
+(currentUser.role==="admin"?" 👑":" 👤");
+
+if(currentUser.role==="admin"){
+
+document
+.getElementById("adminPanel")
+.classList
+.remove("hidden");
+
+}
+
+render();
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+currentUser=null;
+
+document.getElementById("app").style.display="none";
+
+document.getElementById("home").style.display="flex";
+
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function render(){
+
+const cards=document.getElementById("cards");
+
+const search=
+document.getElementById("search").value.toLowerCase();
+
+cards.innerHTML="";
+
+surprises
+.filter(s=>
+s.title.toLowerCase().includes(search)
+)
+.forEach(s=>{
+
+const locked=
+s.unlock &&
+Date.now()<new Date(s.unlock).getTime();
+
+const card=document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`
+
+<div class="emoji">${s.emoji}</div>
+
+${
+s.image
+?
+`<img src="${s.image}">`
+:""
+}
+
+<h3>${escapeHTML(s.title)}</h3>
+
+<p>
+${
+locked
+?
+"🔒 ยังเปิดไม่ได้"
+:
+"💌 มีข้อความรออยู่"
+}
+</p>
+
+<div class="card-buttons">
+
+<button
+class="open"
+onclick="openRequest(${s.id})">
+
+${locked?"🔒 Locked":"✨ เปิด"}
+
+</button>
+
+${
+currentUser &&
+currentUser.role==="admin"
+?
+`
+<button
+class="edit"
+onclick="editSurprise(${s.id})">
+✏️
+</button>
+
+<button
+class="delete"
+onclick="deleteSurprise(${s.id})">
+🗑️
+</button>
+`
+:""
+}
+
+</div>
+`;
+
+cards.appendChild(card);
+
+});
+
+}
+
+
+/* =====================================================
+   OPEN REQUEST
+===================================================== */
+
+function openRequest(id){
+
+const s=
+surprises.find(x=>x.id===id);
+
+if(!s)return;
+
+if(
+s.unlock &&
+Date.now()<new Date(s.unlock).getTime()
+){
+
+toast("🔒 ยังไม่ถึงเวลาเปิด");
+
+return;
+
+}
+
+if(s.pin){
+
+pending=s;
+
+document
+.getElementById("pinModal")
+.classList
+.remove("hidden");
+
+return;
+
+}
+
+openMessage(s);
+
+}
+
+
+/* =====================================================
+   PIN
+===================================================== */
+
+function checkPin(){
+
+if(!pending)return;
+
+const pin=
+document.getElementById("pinInput").value;
+
+if(pin!==pending.pin){
+
+document.getElementById("pinError").textContent=
+"❌ PIN ไม่ถูกต้อง";
+
+return;
+
+}
+
+const s=pending;
+
+pending=null;
+
+closePin();
+
+openMessage(s);
+
+}
+
+
+function closePin(){
+
+document
+.getElementById("pinModal")
+.classList
+.add("hidden");
+
+document.getElementById("pinInput").value="";
+
+document.getElementById("pinError").textContent="";
+
+}
+
+
+/* =====================================================
+   OPEN MESSAGE
+===================================================== */
+
+function openMessage(s){
+
+currentMessage=s;
+
+s.opens=(s.opens||0)+1;
+
+saveDB();
+
+document.getElementById("modalEmoji").textContent=s.emoji;
+
+document.getElementById("modalTitle").textContent=s.title;
+
+document.getElementById("modalMessage").textContent=s.message;
+
+
+const img=document.getElementById("modalImage");
+
+if(s.image){
+
+img.src=s.image;
+
+img.classList.remove("hidden");
+
+}else{
+
+img.classList.add("hidden");
+
+}
+
+
+const audio=document.getElementById("modalMusic");
+
+if(s.music){
+
+audio.src=s.music;
+
+audio.classList.remove("hidden");
+
+}else{
+
+audio.classList.add("hidden");
+
+audio.removeAttribute("src");
+
+}
+
+
+document
+.getElementById("messageModal")
+.classList
+.remove("hidden");
+
+confetti();
+
+}
+
+
+function closeMessage(){
+
+const audio=document.getElementById("modalMusic");
+
+audio.pause();
+
+document
+.getElementById("messageModal")
+.classList
+.add("hidden");
+
+}
+
+
+/* =====================================================
+   LIKE
+===================================================== */
+
+function like(){
+
+if(!currentMessage)return;
+
+currentMessage.likes=
+(currentMessage.likes||0)+1;
+
+saveDB();
+
+toast("❤️ บันทึกความรู้สึกแล้ว");
+
+}
+
+
+/* =====================================================
+   ADMIN CREATE / EDIT
+===================================================== */
+
+function saveSurprise(){
+
+const title=
+document.getElementById("title").value.trim();
+
+const message=
+document.getElementById("message").value.trim();
+
+if(!title||!message){
+
+toast("❌ กรุณากรอกชื่อและข้อความ");
+
+return;
+
+}
+
+const data={
+
+title,
+
+emoji:
+document.getElementById("emoji").value.trim()||"🎁",
+
+message,
+
+image:
+document.getElementById("image").value.trim(),
+
+music:
+document.getElementById("music").value.trim(),
+
+unlock:
+document.getElementById("unlock").value,
+
+pin:
+document.getElementById("pin").value.trim()
+
+};
+
+
+if(editing){
+
+Object.assign(editing,data);
+
+toast("✏️ แก้ไขเรียบร้อย");
+
+}else{
+
+surprises.unshift({
+
+id:Date.now(),
+
+...data,
+
+likes:0,
+
+opens:0
+
+});
+
+toast("🎉 สร้างเซอร์ไพรซ์แล้ว");
+
+}
+
+saveDB();
+
+clearForm();
+
+render();
+
+}
+
+
+/* =====================================================
+   EDIT
+===================================================== */
+
+function editSurprise(id){
+
+const s=
+surprises.find(x=>x.id===id);
+
+if(!s)return;
+
+editing=s;
+
+document.getElementById("adminTitle").textContent=
+"✏️ แก้ไขเซอร์ไพรซ์";
+
+document.getElementById("title").value=s.title;
+
+document.getElementById("emoji").value=s.emoji;
+
+document.getElementById("message").value=s.message;
+
+document.getElementById("image").value=s.image;
+
+document.getElementById("music").value=s.music;
+
+document.getElementById("unlock").value=s.unlock;
+
+document.getElementById("pin").value=s.pin;
+
+document
+.getElementById("cancelBtn")
+.classList
+.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+function deleteSurprise(id){
+
+if(!confirm("ต้องการลบเซอร์ไพรซ์นี้ใช่ไหม?"))
+return;
+
+surprises=
+surprises.filter(s=>s.id!==id);
+
+saveDB();
+
+render();
+
+toast("🗑️ ลบแล้ว");
+
+}
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+function clearForm(){
+
+editing=null;
+
+document.getElementById("adminTitle").textContent=
+"👑 สร้างเซอร์ไพรซ์";
+
+[
+"title",
+"message",
+"image",
+"music",
+"unlock",
+"pin"
+].forEach(id=>{
+document.getElementById(id).value="";
+});
+
+document.getElementById("emoji").value="🎁";
+
+document
+.getElementById("cancelBtn")
+.classList
+.add("hidden");
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function clearSearch(){
+
+document.getElementById("search").value="";
+
+render();
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function toast(text){
+
+const t=document.getElementById("toast");
+
+t.textContent=text;
+
+t.classList.remove("hidden");
+
+clearTimeout(window.tt);
+
+window.tt=setTimeout(()=>{
+t.classList.add("hidden");
+},2500);
+
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function confetti(){
+
+const items=[
+"🎉","✨","💖","🌸","⭐","🎊","💜","🌈"
+];
+
+for(let i=0;i<70;i++){
+
+const e=document.createElement("div");
+
+e.textContent=
+items[Math.floor(Math.random()*items.length)];
+
+e.style.position="fixed";
+e.style.top="-30px";
+e.style.left=Math.random()*100+"vw";
+e.style.zIndex="500";
+e.style.fontSize=
+(14+Math.random()*20)+"px";
+e.style.pointerEvents="none";
+
+const duration=
+2+Math.random()*3;
+
+e.style.animation=
+`fall ${duration}s linear forwards`;
+
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),duration*1000);
+
+}
+
+}
+
+
+/* เพิ่ม Animation ตก */
+
+const style=document.createElement("style");
+
+style.textContent=`
+
+@keyframes fall{
+
+to{
+
+transform:
+translateY(110vh)
+rotate(900deg);
+
+}
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+
+/* =====================================================
+   HTML SAFE
+===================================================== */
+
+function escapeHTML(value){
+
+const div=document.createElement("div");
+
+div.textContent=value;
+
+return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   ENTER LOGIN
+===================================================== */
+
+document.addEventListener("keydown",e=>{
+
+if(
+e.key==="Enter" &&
+document.getElementById("loginPage")
+.style.display==="flex"
+){
+
+login();
+
+}
+
+if(e.key==="Escape"){
+
+closeMessage();
+
+closePin();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
